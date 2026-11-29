@@ -65,7 +65,7 @@ export const focusAreas = [
     {
         title: 'Streaming & Systems Design',
         description:
-            'Non-blocking Vert.x streaming with backpressure, circuit breakers, architecture rules enforced as tests, and four services integrated across machines.',
+            'Non-blocking streaming with backpressure, circuit breakers and graceful shutdown, architecture rules enforced as tests, and four services integrated across machines.',
     },
     {
         title: 'Recoverable Agents',
