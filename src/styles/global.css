@@ -166,10 +166,12 @@ select {
 
 .scroll-progress__bar {
     height: 100%;
-    width: 0;
+    width: 100%;
     background: linear-gradient(90deg, var(--cyan-main), var(--cyan-bright), var(--violet-ghost));
     opacity: 0.88;
+    transform: scaleX(0);
     transform-origin: left;
+    will-change: transform;
 }
 
 .skip-link {
@@ -522,6 +524,7 @@ html.has-contact-nudge .site-main { padding-bottom: 12rem; }
     background: var(--cyan-main);
     box-shadow: 0 0 18px rgba(34, 211, 238, 0.55);
     animation: statusFlicker 2.8s ease-in-out infinite;
+    will-change: opacity;
     display: inline-block;
     flex: 0 0 auto;
 }
@@ -833,7 +836,6 @@ html.has-contact-nudge .site-main { padding-bottom: 12rem; }
     border: 1px solid var(--border-medium);
     border-radius: 1.1rem;
     background: var(--bg-elevated);
-    backdrop-filter: blur(12px);
 }
 
 .system-profile-panel {
@@ -1873,10 +1875,8 @@ html.has-contact-nudge .site-main { padding-bottom: 12rem; }
 }
 
 @keyframes statusFlicker {
-    0%, 100% { opacity: 1;   box-shadow: 0 0 18px rgba(34, 211, 238, 0.55); }
-    25%       { opacity: 0.4; box-shadow: 0 0 6px  rgba(34, 211, 238, 0.2);  }
-    50%       { opacity: 0.9; box-shadow: 0 0 24px rgba(34, 211, 238, 0.7);  }
-    75%       { opacity: 0.2; box-shadow: 0 0 4px  rgba(34, 211, 238, 0.1);  }
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.65; }
 }
 
 @keyframes pip-pulse {

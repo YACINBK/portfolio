@@ -79,17 +79,23 @@ const ogImage = new URL(withBase('/logo.png'), Astro.site).toString();
                 const bar = document.getElementById('scroll-bar');
                 if (bar) {
                     let ticking = false;
+                    let docHeight = 0;
+                    const measure = () => {
+                        docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    };
                     const onScroll = () => {
                         if (!ticking) {
                             requestAnimationFrame(() => {
-                                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
                                 const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-                                bar.style.width = pct + '%';
+                                bar.style.transform = `scaleX(${Math.min(1, pct / 100)})`;
                                 ticking = false;
                             });
                             ticking = true;
                         }
                     };
+                    measure();
+                    window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true, signal });
+                    window.addEventListener('load', () => { measure(); onScroll(); }, { once: true, signal });
                     window.addEventListener('scroll', onScroll, { passive: true, signal });
                     onScroll();
                 }
