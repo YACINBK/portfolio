@@ -1,12 +1,13 @@
 ---
 interface Props {
     items: { value: string; label: string; detail: string }[];
+    compact?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, compact = false } = Astro.props;
 ---
 
-<dl class="focus-card-grid evidence-highlights" aria-label="Measured engineering results">
+<dl class:list={["focus-card-grid", "evidence-highlights", { "evidence-highlights--compact": compact }]} aria-label="Measured engineering results">
     {items.map((item) => (
         <div class="focus-card evidence-highlight">
             <dt>{item.label}</dt>
@@ -19,6 +20,16 @@ const { items } = Astro.props;
 </dl>
 
 <style>
+    @media (max-width: 560px) {
+        .evidence-highlights--compact {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .evidence-highlights--compact .evidence-highlight { padding: 0.75rem; }
+        .evidence-highlights--compact dd span { display: none; }
+        .evidence-highlights--compact dd strong { font-size: var(--text-lg); overflow-wrap: anywhere; }
+        .evidence-highlights--compact dt { font-size: var(--text-xs); }
+    }
     .evidence-highlights,
     .evidence-highlight dd {
         margin: 0;
