@@ -12,11 +12,11 @@ const internship = workEntries[0];
 
 const bySlug = (list, slug) => list.find((item) => item.slug === slug);
 
-// Selected systems: the RAG flagship, the internship platform, and the automation agent.
+// Selected systems: the RAG flagship, the internship platform, and the AI tutor platform.
 const previewSystems = [
     bySlug(projects, 'knowledge-assistant'),
     bySlug(projects, 'ux-insight-platform'),
-    bySlug(automationEntries, 'agentic-video-production'),
+    bySlug(projects, 'ai-tutor-platform'),
 ]
     .filter(Boolean)
     .map((item) => ({
