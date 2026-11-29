@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EvidenceHighlights from '../components/EvidenceHighlights.astro';
-import CopyEmail from '../components/CopyEmail.astro';
 import CvDownloads from '../components/CvDownloads.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { automationEntries, focusAreas, proofPoints, projects, site, systemProfile, workEntries } from '../data/site';
@@ -13,6 +12,11 @@ const internship = workEntries[0];
 const bySlug = (list, slug) => list.find((item) => item.slug === slug);
 
 // Selected systems: the RAG flagship, the internship platform, and the AI tutor platform.
+const plainTerms = {
+    'knowledge-assistant': 'In plain terms: a company chatbot that answers from internal documents, cites its sources, and never shows anyone content they are not allowed to see.',
+    'ux-insight-platform': 'In plain terms: upload screenshots of an app and get a written usability audit backed by evidence.',
+    'ai-tutor-platform': 'In plain terms: an AI tutor that streams lessons live. I rebuilt it as four services and proved it behaves exactly like the original.',
+};
 const previewSystems = [
     bySlug(projects, 'knowledge-assistant'),
     bySlug(projects, 'ux-insight-platform'),
@@ -23,6 +27,7 @@ const previewSystems = [
         type: item.type,
         title: item.title,
         summary: item.summary,
+        plain: plainTerms[item.slug],
         href: bySlug(projects, item.slug)
             ? withBase(`/projects#${item.slug}`)
             : withBase(`/lab#${item.slug}`),
@@ -67,10 +72,6 @@ const profileSchema = {
                         </a>
                     </div>
                     <SocialLinks />
-                    <div class="hero-email">
-                        <a href={`mailto:${site.email}`}>{site.email}</a>
-                        <CopyEmail email={site.email} />
-                    </div>
                 </div>
 
                 <p class="page-copy page-copy--impact"><strong>Tool-using agents.</strong> Measured retrieval. Identity-aware backends. <strong>Streaming that holds under load.</strong></p>
@@ -82,7 +83,7 @@ const profileSchema = {
 
         <section class="section-block" data-reveal>
             <div class="section-label">Measured results</div>
-            <EvidenceHighlights items={proofPoints} />
+            <EvidenceHighlights items={proofPoints} compact />
         </section>
 
         <section class="section-block" data-reveal>
@@ -162,6 +163,7 @@ const profileSchema = {
                         </div>
                         <strong>{system.title}</strong>
                         <p>{system.summary}</p>
+                        {system.plain && <p class="repo-preview-card__plain">{system.plain}</p>}
                         <span class="repo-preview-card__cta">Read details</span>
                     </a>
                 ))}
@@ -171,6 +173,11 @@ const profileSchema = {
 </BaseLayout>
 
 <style>
+    .repo-preview-card__plain {
+        color: var(--cyan-bright);
+        font-size: var(--text-sm);
+    }
+
     .home-stint-range {
         display: block;
         font-family: var(--font-mono);
