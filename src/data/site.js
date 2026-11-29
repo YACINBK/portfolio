@@ -1,10 +1,10 @@
 export const site = {
     name: 'Yassine Ben Kacem',
     shortName: 'YBK',
-    role: 'Final-Year Software Engineering Student — Secure Agentic AI & RAG',
-    title: 'Yassine Ben Kacem | Secure Agentic AI & RAG',
+    role: 'AI Engineer · Final-Year Software Engineering Student',
+    title: 'Yassine Ben Kacem | AI Engineer — Secure Backends, RAG & Agents',
     description:
-        'Final-year ENISO software engineering student building secure agentic AI and RAG systems, with retrieval evaluation, access-control audits, and recoverable automation.',
+        'AI engineer and final-year ENISO software engineering student. I build agentic AI and RAG systems on backends that are secure, fast under load, and proven against the original behaviour.',
     location: 'Sousse, Tunisia',
     availability:
         'Available for backend systems engineering, AI architecture, and automation-heavy technical projects.',
@@ -13,14 +13,14 @@ export const site = {
     phone: '+216 29 504 806',
     github: 'https://github.com/YACINBK',
     linkedin: 'https://www.linkedin.com/in/yassine-ben-kacem',
-    brandLine: 'Agentic AI · RAG & automation · Secure backends',
+    brandLine: 'AI engineering · Secure backends · Systems design',
     cvs: [
         { language: 'en', short: 'EN', label: 'English', href: '/Yassine_Ben_Kacem_CV_EN.pdf', filename: 'Yassine_Ben_Kacem_CV_EN.pdf' },
         { language: 'fr', short: 'FR', label: 'Français', href: '/Yassine_Ben_Kacem_CV_FR.pdf', filename: 'Yassine_Ben_Kacem_CV_FR.pdf' },
     ],
-    opportunity: 'Open to internships and projects in agentic AI, RAG, and intelligent automation.',
+    opportunity: 'Looking for a 6-month final-year internship (PFE) from February 2027 in AI engineering, backend systems and secure architecture.',
     intro:
-        'I build secure AI agents, retrieval systems, and automation that recovers.',
+        'I build AI systems the way production systems are built: secure by design, measured instead of assumed, and tested until they stay correct.',
     homeSummary:
         'Systems architect specialized in secure backend boundaries, agentic AI orchestration, and failure-aware automation workflows.',
     currentFocusTitle: 'Live System Trace',
@@ -44,6 +44,13 @@ export const routes = [
     { href: '/contact', label: 'Contact', description: 'Communication endpoints.' },
 ];
 
+export const proofPoints = [
+    { value: '0 / 280', label: 'Access violations', detail: 'Audited retrievals in the knowledge assistant: restricted content never reached an unauthorized user.' },
+    { value: '46% less', label: 'Context sent to the model', detail: 'Same supporting evidence, lower cost and latency per query.' },
+    { value: '110 calls', label: 'Matched against the original', detail: 'AI tutor rebuild: every API call compared with the app it replaces.' },
+    { value: '268 MiB in 9 MB', label: 'Streamed under backpressure', detail: 'Stalled streams never slow other users; 2.6 ms added per frame.' },
+];
+
 export const focusAreas = [
     {
         title: 'Measured Retrieval',
@@ -54,6 +61,11 @@ export const focusAreas = [
         title: 'RBAC & AI Security',
         description:
             'Role and admin permissions enforced inside retrieval queries, with Keycloak OIDC sessions, CSRF protection, and reproducible access-control audits.',
+    },
+    {
+        title: 'Streaming & Systems Design',
+        description:
+            'Non-blocking Vert.x streaming with backpressure, circuit breakers, architecture rules enforced as tests, and four services integrated across machines.',
     },
     {
         title: 'Recoverable Agents',

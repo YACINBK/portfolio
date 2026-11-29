@@ -4,7 +4,7 @@ import EvidenceHighlights from '../components/EvidenceHighlights.astro';
 import CopyEmail from '../components/CopyEmail.astro';
 import CvDownloads from '../components/CvDownloads.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { automationEntries, focusAreas, projects, site, systemProfile, workEntries } from '../data/site';
+import { automationEntries, focusAreas, proofPoints, projects, site, systemProfile, workEntries } from '../data/site';
 import { absoluteUrl, withBase } from '../utils/paths';
 
 const flagship = projects[0];
@@ -73,11 +73,16 @@ const profileSchema = {
                     </div>
                 </div>
 
-                <p class="page-copy page-copy--impact"><strong>Tool-using agents.</strong> Measured retrieval. Identity-aware backends. <strong>Pipelines that resume.</strong></p>
+                <p class="page-copy page-copy--impact"><strong>Tool-using agents.</strong> Measured retrieval. Identity-aware backends. <strong>Streaming that holds under load.</strong></p>
 
                 <CvDownloads />
             </div>
 
+        </section>
+
+        <section class="section-block" data-reveal>
+            <div class="section-label">Measured results</div>
+            <EvidenceHighlights items={proofPoints} />
         </section>
 
         <section class="section-block" data-reveal>
