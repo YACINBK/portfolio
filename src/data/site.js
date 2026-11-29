@@ -115,6 +115,7 @@ export const workEntries = [
                 items: [
                     'MCP multi-agent build pipeline: project tooling exposed as callable tools in Claude Code, with planner, generator, and evaluator roles checking code against contracts; in daily use.',
                     'QuickFlow: Spring AI productivity workflows, Keycloak Google/Microsoft identity brokering and TOTP/MFA, plus Angular draft preservation across session refreshes.',
+                    'AI tutor platform (four Java services): streaming layer, web and desktop front-end adaptation, and cross-machine integration; 110 calls matched against the original app and 18 self-found defects fixed with tests.',
                     'Agentic video production: browser automation, rendering, captions, metadata, scheduling, and archival.',
                 ],
             },
@@ -180,6 +181,50 @@ export const projects = [
         flow: ['Query', 'Classify', 'Retrieve + Rerank', 'Relevance gate', 'Generate', 'Overlap check', 'Answer (SSE)'],
         tech: ['FastAPI', 'LangGraph', 'LiteLLM', 'Ollama', 'Qdrant', 'BGE-M3', 'Reranker (TEI)', 'PostgreSQL', 'Redis', 'Celery', 'Keycloak', 'HTMX', 'SSE'],
         repository: 'https://github.com/YACINBK/Agentic_Rag_Assistant',
+        repositoryLabel: 'Open repository',
+    },
+    {
+        slug: 'ai-tutor-platform',
+        title: 'AI Tutor Platform: Four-Module Re-Architecture',
+        summary: 'An AI tutoring app rebuilt as four separately developed Java services that had to behave exactly like the original once joined. I built the streaming edge, the web front end connection, the desktop shell and the integration.',
+        type: 'Distributed system, team build',
+        status: 'Integrated',
+        timeline: 'Nov 2026',
+        kind: 'SoftwareSourceCode',
+        role: 'Owner of the public streaming layer, the web front end and desktop app adaptation, and the cross-team integration.',
+        stack: 'Java 25 / Spring Boot / Vert.x / Next.js / Electron / ArchUnit / Puppeteer / Tailscale',
+        problem:
+            'The app teaches a learner step by step with an AI agent, streaming each answer live. The team rebuilt it as four services (the AI agent backend, the public streaming layer, the API gateway and a learner-profile store), each written separately and in parallel. Nobody could test the whole until all four existed, and the joined system still had to match the original in every route, stream and failure case.',
+        result:
+            'The four services joined across four machines on a private network and passed 16 of 16 integration checks. My layer was proven against the original app: 110 API calls matched, 90 automated tests passed five runs in a row, and a lesson stayed correct when a browser window was closed and reopened mid-stream.',
+        evidence: [
+            { value: '110 calls', label: 'Matched the original app', detail: 'Every answer through the new stack was compared with the original app, plus recorded sample conversations.' },
+            { value: '18 defects', label: 'Found in my own first version', detail: 'Four were critical (publicly reachable, starved under load, leaked credentials, no login check). Each was fixed and locked in with a test.' },
+            { value: '2.6 ms', label: 'Added delay per streamed frame', detail: 'A 268 MiB stream was paused with only about 9 MB held in memory, and four stalled streams did not slow other users.' },
+        ],
+        evaluation: [
+            { label: 'Use the original as the judge', detail: 'Instead of trusting my reading of the specification, I ran the original app beside the new stack and compared 110 calls, recorded conversations, upload size limits (at the limit and one byte over) and 75 settings, graph and plugin steps.' },
+            { label: 'Break the code to test the tests', detail: 'For retry, circuit breaker, request deadline and graceful shutdown I disabled the feature on purpose and confirmed a test failed. Passing tests alone prove little.' },
+            { label: 'Review my own first milestone', detail: 'A written review found 18 defects before anyone else did: the service listened on every network interface, a pool of 5 connections froze after a few windows, private credentials crossed internal calls, and there was no authentication. Each fix has a test.' },
+        ],
+        architecture: [
+            'Contract-first design: the interfaces between modules are plain Java types with no framework in them, and 8 architecture rules (ArchUnit) fail the build if layers import the wrong things.',
+            'The public layer is a relay, not a second backend: it forwards requests to the AI backend and never makes lesson decisions, so the backend stays the single source of truth.',
+            'Live answers stream with backpressure end to end: a slow browser slows the sender instead of filling memory, and a closed window releases its stream without stopping the lesson.',
+            'Security at the edge: separate secret tokens for each caller, constant-time comparison, a per-launch capability for the desktop app, protection against DNS rebinding and cross-site writes, and internal credentials removed before every call to another service.',
+            'Resilience: a circuit breaker for the backend (5 failures, 5 s open, then one probe), one safe retry only when no connection was made, per-route deadlines, graceful shutdown that lets requests finish, and a profile-store outage that cannot slow lessons.',
+            'Web front end: page rendering reads through the new layer, every old path to the previous backend is blocked and verified by running with its data folder unreadable, and six tests that asserted the old behaviour were rewritten and shown to fail against the original.',
+            'Desktop app: a supervised launcher starts the whole stack, the window opens only when both page and API are ready, and quit, last-window close and updates all shut down cleanly without leftover processes.',
+            'Integration: four machines (Linux, Ubuntu and two Windows) on one private Tailscale network, a handoff document and a one-command start and check script, and a findings table that assigned each problem to its owner.',
+        ],
+        constraints: [
+            'The streaming layer contains no lesson logic by design; the AI agents belong to the backend module.',
+            'The desktop app is single-window by design, so the two-window disconnect test runs in two browser windows through the full stack.',
+            'Features the backend had not built yet (24 route and method pairs) are relayed unchanged and tracked as blocked tests rather than faked.',
+        ],
+        flow: ['Learner window', 'Gateway', 'Streaming layer (mine)', 'AI agent backend', 'Profile store'],
+        tech: ['Java 25', 'Spring Boot', 'Vert.x', 'Server-Sent Events', 'Next.js', 'Electron', 'ArchUnit', 'Puppeteer', 'Tailscale'],
+        repository: 'https://github.com/YACINBK/Vertx_ECDTFWK',
         repositoryLabel: 'Open repository',
     },
     {
@@ -393,7 +438,7 @@ export const labEntries = automationEntries;
 export const toolkit = [
     {
         category: 'Backend',
-        items: ['Spring Boot', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'Qdrant', 'Celery', 'Docker', 'API contracts'],
+        items: ['Spring Boot', 'Vert.x', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'Qdrant', 'Celery', 'Docker', 'API contracts', 'Server-Sent Events', 'Backpressure'],
     },
     {
         category: 'Agentic AI',
@@ -417,7 +462,7 @@ export const toolkit = [
     },
     {
         category: 'Security & Delivery',
-        items: ['Docker', 'Git/GitHub/GitLab', 'Keycloak', 'OAuth2/OIDC', 'RBAC', 'JWT', 'Google/Microsoft identity brokering', 'TOTP/MFA', 'pytest', 'Contract tests', 'Mutation probes', 'Linux CLI'],
+        items: ['Docker', 'Git/GitHub/GitLab', 'Keycloak', 'OAuth2/OIDC', 'RBAC', 'JWT', 'Google/Microsoft identity brokering', 'TOTP/MFA', 'pytest', 'Contract tests', 'Mutation probes', 'Reference-peer parity tests', 'ArchUnit', 'Circuit breakers', 'Linux CLI'],
     },
 ];
 
